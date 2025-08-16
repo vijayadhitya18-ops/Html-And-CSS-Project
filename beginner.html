@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Gordon Aliprandi</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      background: url('glass bottle.jpg') no-repeat center center/cover;
+      color: #f5f0d6;
+    }
+
+    
+
+    .top-left {
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .top-right {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 18px;
+      letter-spacing: 1px;
+      
+    }
+
+    .top-left,
+    .top-right {
+    color: #ffffff;        /* brighter than #f5f0d6 */
+    font-weight: bold;     /* adds visibility */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.6); /* adds contrast */
+    }
+
+
+    
+    .name {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .name .first {
+      font-size: 90px;
+      font-weight: 300;
+      letter-spacing: 8px;
+      color: white;
+    }
+
+    .name .last {
+      font-size: 85px;
+      font-family: 'Brush Script MT', cursive;
+      margin-left: 20px;
+      color: white;
+    }
+
+    /* --- Single button style --- */
+    .button {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      background: rgba(30, 20, 15, 1.2);
+      color:white; 
+      padding: 14px 24px;
+      font-size: 14px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .button:hover {
+      background: rgba(50, 40, 35, 0.9);
+    }
+
+    /* --- SECOND SECTION --- */
+    .about {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 10%;
+      background-color: #fdfdfd;
+      min-height: 100vh;
+    }
+
+    .about-text {
+      flex: 1;
+      padding-right: 50px;
+    }
+
+    .about-text h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .about-text p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .about-images {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+    }
+
+    .about-images img {
+      border-radius: 8px;
+      object-fit: cover;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    }
+    .about-images img:hover {
+        transform: scale(1.5);
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+}
+
+    .about-images img:first-child {
+      width: 45%;
+      margin-top: 100px;  /* push down */
+      height: 250px;
+    }
+
+    .about-images img:last-child {
+      width: 55%;
+      height: 350px;  /* taller image */
+    }
+
+    /* --- RESPONSIVE --- */
+    @media(max-width: 900px) {
+      .about {
+        flex-direction: column;
+        padding: 60px 5%;
+      }
+
+      .about-text {
+        padding-right: 0;
+        margin-bottom: 30px;
+      }
+
+      .about-text h1 {
+        font-size: 36px;
+      }
+
+      .name .first { font-size: 50px; }
+      .name .last { font-size: 44px; }
+
+      .about-images {
+        flex-direction: column;
+      }
+
+      .about-images img {
+        width: 100% !important;
+        height: auto !important;
+        margin-top: 0 !important;
+        
+      }
+    }
+
+    .about-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 22px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    background: rgba(121, 82, 62, 0.9);
+    color: #f5f0d6;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.about-btn:hover {
+  background: rgba(101, 84, 75, 0.625);
+}
+
+ /* --- CONTACT SECTION --- */
+    .contact {
+      background-color: #1d1b19;
+      color: #f5f0d6;
+      text-align: center;
+      padding: 100px 10%;
+    }
+    .contact h2 {
+      font-size: 42px;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+    .contact p {
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+    .contact a {
+      display: inline-block;
+      padding: 14px 28px;
+      background: rgba(121, 82, 62, 0.9);
+      color: #f5f0d6;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      transition: background 0.3s ease;
+    }
+    .contact a:hover {
+      background: rgba(101, 84, 75, 0.625);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media(max-width: 900px) {
+      .about { flex-direction: column; padding: 60px 5%; }
+      .about-text { padding-right: 0; margin-bottom: 30px; }
+      .about-text h1 { font-size: 36px; }
+      .name .first { font-size: 50px; }
+      .name .last { font-size: 44px; }
+      .about-images { flex-direction: column; }
+      .about-images img { width: 100% !important; height: auto !important; margin-top: 0 !important; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="top-left">Multimedia Artist</div>
+    <div class="top-right">Portfolio
+    </div>
+
+    <div class="name">
+      <span class="first">GORDON –</span>
+      <span class="last">Aliprandi</span>
+    </div>
+
+    <a href="#about" class="button">WORK WITH ME</a>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="about-text">
+      <h1>HI I'M A D VIJAY ADHITYA</h1>
+      <p>
+        I’m a multimedia artist passionate about creating visually 
+        striking and thought-provoking work. My projects explore 
+        texture, form, and human connection in unexpected ways.
+      </p>
+      <a href="#contact" class="about-btn">CONTACT ME</a> <!-- New button -->
+    </div>
+    <div class="about-images">
+      <img src="img2.jpg" alt="Artwork preview 1">
+      <img src="img3.jpg" alt="Artwork preview 2">
+    </div>
+  </section>
+
+
+   <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <h2>Let's Work Together</h2>
+    <p>Email me directly or reach out on social media to collaborate.</p>
+    <a href="https://www.linkedin.com/in/a-d-vijay-adhitya-367295327/"target="_blank">Connect on LinkedIn</a>
+  </section>
+
+</body>
+</html>
